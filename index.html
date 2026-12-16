@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f0">
+<title>甜點環遊世界｜A Sweet Trip Around the World</title>
+<style>
+:root{--ink:#392f2b;--muted:#897b73;--cream:#fffaf5;--pink:#f3b7ae;--rose:#d97870;--peach:#f7dfcf;--line:#f0e5dc;--shadow:0 16px 40px rgba(92,62,47,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);border-bottom:1px solid var(--line);background:#fffaf5eF;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.logo{font-family:Georgia,serif;font-size:21px;font-weight:bold;letter-spacing:.3px}.logo span{color:var(--rose)}.nav{display:flex;gap:28px;font-size:13px;color:var(--muted)}.nav a:hover{color:var(--rose)}
+.hero{padding:72px 20px 58px;text-align:center;background:radial-gradient(ellipse at 20% 20%,#fbe5d9 0,transparent 35%),radial-gradient(ellipse at 80% 5%,#f8e8e2 0,transparent 32%),linear-gradient(180deg,#fff7f0,#fffaf5)}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--rose);font-weight:700}.hero h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(38px,6vw,66px);line-height:1.16;margin:17px 0 15px;font-weight:500}.hero h1 em{color:var(--rose);font-style:normal}.hero p{max-width:560px;margin:0 auto;color:var(--muted);font-size:14px}.hero-deco{font-size:27px;margin-top:24px;letter-spacing:12px}
+.stats{display:flex;justify-content:center;gap:54px;padding:25px 15px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat strong{display:block;text-align:center;font-family:Georgia,serif;font-size:25px;color:var(--rose);font-weight:500}.stat span{font-size:11px;color:var(--muted);letter-spacing:1px}
+main{max-width:1160px;margin:auto;padding:64px 24px 80px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.section-head h2{font-family:Georgia,"Noto Serif TC",serif;font-weight:500;font-size:34px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}.search{flex:1;min-width:210px;position:relative}.search input{width:100%;height:45px;border:1px solid var(--line);border-radius:30px;background:#fff;padding:0 18px 0 43px;font:inherit;font-size:13px;outline:none}.search:before{content:"⌕";position:absolute;left:17px;top:5px;font-size:24px;color:var(--muted)}.filter{height:45px;border:1px solid var(--line);border-radius:30px;background:#fff;padding:0 17px;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s;box-shadow:0 5px 20px rgba(92,62,47,.035);cursor:pointer}.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.visual{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}.visual:before{width:180px;height:180px;top:-75px;right:-25px}.visual:after{width:110px;height:110px;bottom:-55px;left:-20px}.dessert-emoji{font-size:88px;filter:drop-shadow(0 10px 7px #76513a30);z-index:1;transition:.25s}.card:hover .dessert-emoji{transform:scale(1.08) rotate(-4deg)}.country-tag{position:absolute;top:14px;left:14px;background:#fffdf8e8;border-radius:20px;padding:5px 11px;font-size:10px;letter-spacing:.5px;z-index:2}.heart{position:absolute;right:14px;top:12px;border:0;background:#fffdf8e8;width:31px;height:31px;border-radius:50%;font-size:16px;cursor:pointer;z-index:3;color:#bd8178}.card-body{padding:18px 19px 20px}.card-top{display:flex;justify-content:space-between;align-items:center;color:var(--rose);font-size:10px;letter-spacing:1.3px}.card h3{font-family:Georgia,"Noto Serif TC",serif;font-size:23px;font-weight:500;margin:6px 0 1px}.english{font-family:Georgia,serif;color:#a89990;font-size:12px}.card p{font-size:12px;color:var(--muted);margin:12px 0 15px;min-height:42px}.more{font-size:11px;color:var(--rose);letter-spacing:1px;border-bottom:1px solid #e9c2b9;padding-bottom:3px}
+.empty{grid-column:1/-1;text-align:center;padding:55px;color:var(--muted);background:white;border-radius:18px}
+.about{background:#f8eee7;border-radius:22px;padding:36px 40px;margin-top:70px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}.about h2{font-family:Georgia,"Noto Serif TC",serif;font-size:29px;font-weight:500;margin:0 0 10px}.about p{font-size:13px;color:var(--muted);margin:0}.about-art{text-align:center;font-size:62px;letter-spacing:10px}
+footer{text-align:center;padding:28px 20px;border-top:1px solid var(--line);font-size:11px;color:#a6978e}footer b{color:var(--rose);font-family:Georgia,serif;font-weight:500}
+.modal{position:fixed;inset:0;background:#241b18a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.show{display:flex}.modal-box{width:min(540px,100%);background:#fffaf5;border-radius:22px;overflow:hidden;position:relative;animation:pop .2s ease}.modal-visual{height:190px;display:grid;place-items:center;font-size:90px}.modal-content{padding:25px 29px 30px}.modal-content h2{font-family:Georgia,"Noto Serif TC",serif;font-weight:500;font-size:30px;margin:4px 0}.modal-content .sub{color:var(--rose);font-size:12px}.modal-content p{font-size:13px;color:var(--muted)}.detail-label{font-size:10px;letter-spacing:1px;color:var(--rose);margin-top:17px}.close{position:absolute;right:14px;top:13px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.nav{gap:14px}.about{grid-template-columns:1fr}.about-art{display:none}}
+@media(max-width:540px){.topbar{height:60px}.nav{gap:12px;font-size:11px}.logo{font-size:18px}.hero{padding:55px 20px 43px}.stats{gap:27px}.stat strong{font-size:22px}main{padding:48px 16px 60px}.section-head h2{font-size:28px}.section-head{display:block}.grid{grid-template-columns:1fr;gap:16px}.visual{height:180px}.card-body p{min-height:0}.about{padding:27px 23px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#">Sweet <span>Atlas.</span></a>
+  <nav class="nav"><a href="#desserts">甜點圖鑑</a><a href="#about">關於本站</a></nav>
+</header>
+<section class="hero">
+  <div class="eyebrow">A SWEET JOURNEY AROUND THE WORLD</div>
+  <h1>用甜點，認識<br><em>世界的味道。</em></h1>
+  <p>從亞洲的軟糯點心，到歐洲的精緻糕點。<br>跟著 Sweet Atlas，一起展開一場甜蜜的味覺旅行。</p>
+  <div class="hero-deco">🍰 🍮 🥐 🍡</div>
+</section>
+<div class="stats">
+  <div class="stat"><strong>12</strong><span>COUNTRIES</span></div>
+  <div class="stat"><strong>12</strong><span>SWEET TREATS</span></div>
+  <div class="stat"><strong>4</strong><span>REGIONS</span></div>
+</div>
+<main>
+  <section id="desserts">
+    <div class="section-head"><div><div class="eyebrow">THE DESSERT COLLECTION</div><h2>世界甜點圖鑑</h2><p>挑選一款甜點，看看它背後的國家與故事。</p></div></div>
+    <div class="controls">
+      <div class="search"><input id="search" type="search" placeholder="搜尋甜點或國家，例如：日本、蛋糕…" aria-label="搜尋甜點或國家"></div>
+      <button class="filter active" data-filter="全部">全部</button>
+      <button class="filter" data-filter="亞洲">亞洲</button>
+      <button class="filter" data-filter="歐洲">歐洲</button>
+      <button class="filter" data-filter="美洲">美洲</button>
+      <button class="filter" data-filter="大洋洲">大洋洲</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="about" id="about">
+    <div><div class="eyebrow">ABOUT SWEET ATLAS</div><h2>每一口甜點，都是一段文化。</h2><p>甜點不只是味道，也藏著不同地方的飲食習慣、生活記憶與文化特色。本網站整理世界各地具代表性的甜點，讓大家透過簡單的介紹，認識不同國家的甜蜜日常。</p></div>
+    <div class="about-art">🍓 🧁 🍵</div>
+  </section>
+</main>
+<footer>Made with <b>♥</b> and a little sugar · Sweet Atlas 世界甜點地圖</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><button class="close" id="close" aria-label="關閉">×</button><div class="modal-visual" id="modalVisual"></div><div class="modal-content"><div class="eyebrow" id="modalCountry"></div><h2 id="modalTitle"></h2><div class="sub" id="modalEnglish"></div><p id="modalDesc"></p><div class="detail-label">主要特色 FLAVOUR</div><p id="modalTaste"></p><div class="detail-label">常見食材 INGREDIENTS</div><p id="modalIngredients"></p></div></div>
+</div>
+<script>
+const desserts = [
+ {country:"日本",continent:"亞洲",name:"大福",en:"Daifuku",emoji:"🍡",color:"linear-gradient(135deg,#f7d9d7,#f8eee2)",desc:"大福是以糯米製成柔軟外皮，包入紅豆餡等內餡的日式和菓子。口感軟Q，是日本常見的傳統點心。",taste:"柔軟、有彈性，甜味溫和。",ingredients:"糯米或糯米粉、紅豆餡、砂糖。"},
+ {country:"韓國",continent:"亞洲",name:"刨冰",en:"Bingsu",emoji:"🍧",color:"linear-gradient(135deg,#dcecf4,#f8e8ed)",desc:"韓式刨冰將細緻冰雪堆成一碗，常搭配紅豆、水果、年糕或煉乳，是夏天很受歡迎的消暑甜品。",taste:"冰涼綿密，配料豐富。",ingredients:"刨冰、牛奶、紅豆、水果、年糕等。"},
+ {country:"泰國",continent:"亞洲",name:"芒果糯米飯",en:"Mango Sticky Rice",emoji:"🥭",color:"linear-gradient(135deg,#f8e5a9,#f4d9c7)",desc:"以香甜熟芒果搭配淋上椰奶的糯米飯，常見於泰國街頭與夏季。鹹甜椰奶讓整體味道更加有層次。",taste:"香甜濃郁，帶有椰奶香氣。",ingredients:"糯米、芒果、椰奶、糖、少許鹽。"},
+ {country:"台灣",continent:"亞洲",name:"鳳梨酥",en:"Pineapple Cake",emoji:"🍍",color:"linear-gradient(135deg,#f8e5b9,#f7d9c8)",desc:"鳳梨酥以奶香酥皮包裹鳳梨餡，是台灣具代表性的伴手禮之一。內餡有酸甜風味，也有冬瓜與鳳梨混合的不同做法。",taste:"外皮酥香，內餡酸甜。",ingredients:"麵粉、奶油、蛋、糖、鳳梨餡。"},
+ {country:"法國",continent:"歐洲",name:"馬卡龍",en:"Macaron",emoji:"🍬",color:"linear-gradient(135deg,#e8d8eb,#f6d8d6)",desc:"馬卡龍以杏仁粉、蛋白與糖製作外殼，中間夾入奶油霜或果醬。色彩繽紛，外脆內柔，是法式甜點的代表之一。",taste:"外層微脆，內部柔軟細緻。",ingredients:"杏仁粉、蛋白、糖、奶油霜或果醬。"},
+ {country:"義大利",continent:"歐洲",name:"提拉米蘇",en:"Tiramisu",emoji:"🍰",color:"linear-gradient(135deg,#e8d1bd,#f5e6d6)",desc:"提拉米蘇以浸過咖啡的手指餅乾，交疊馬斯卡彭起司奶霜，最後撒上可可粉。名字常被解釋為帶有「振作起來」的意思。",taste:"咖啡微苦與奶霜香甜交織。",ingredients:"手指餅乾、咖啡、馬斯卡彭起司、蛋、可可粉。"},
+ {country:"葡萄牙",continent:"歐洲",name:"葡式蛋塔",en:"Pastel de Nata",emoji:"🥧",color:"linear-gradient(135deg,#f6dfad,#f4c9a8)",desc:"葡式蛋塔有層層酥脆的派皮，內餡是滑順蛋奶餡，表面烘烤出焦糖色斑點，是葡萄牙知名的烘焙甜點。",taste:"外酥內滑，蛋奶香濃。",ingredients:"酥皮、蛋黃、牛奶、鮮奶油、糖。"},
+ {country:"奧地利",continent:"歐洲",name:"沙河蛋糕",en:"Sachertorte",emoji:"🍫",color:"linear-gradient(135deg,#d7b4a0,#ead8c8)",desc:"沙河蛋糕是維也納著名的巧克力蛋糕，特色是在巧克力蛋糕體中加入杏桃果醬，再覆上巧克力淋面。",taste:"巧克力濃厚，帶有杏桃果香。",ingredients:"巧克力、奶油、雞蛋、麵粉、杏桃果醬。"},
+ {country:"美國",continent:"美洲",name:"紐約起司蛋糕",en:"New York Cheesecake",emoji:"🍰",color:"linear-gradient(135deg,#f2dfc9,#e9d3c0)",desc:"紐約起司蛋糕以濃郁的奶油起司為特色，質地紮實綿密，常搭配餅乾底與莓果醬。",taste:"濃厚乳香，口感綿密。",ingredients:"奶油起司、雞蛋、糖、鮮奶油、餅乾。"},
+ {country:"墨西哥",continent:"美洲",name:"三奶蛋糕",en:"Tres Leches Cake",emoji:"🍮",color:"linear-gradient(135deg,#f1e4d3,#f5d7d4)",desc:"三奶蛋糕是一種浸入多種奶製品的海綿蛋糕，蛋糕吸收奶液後濕潤柔軟，表面通常再加上鮮奶油。",taste:"濕潤柔軟，奶香濃郁。",ingredients:"海綿蛋糕、牛奶、煉乳、淡奶、鮮奶油。"},
+ {country:"巴西",continent:"美洲",name:"巴西巧克力球",en:"Brigadeiro",emoji:"🍫",color:"linear-gradient(135deg,#e9c4ad,#f2dfc9)",desc:"Brigadeiro 是巴西常見的巧克力甜點，將煉乳、可可粉與奶油加熱攪拌，冷卻後搓成小球並裹上巧克力米。",taste:"甜濃滑順，帶有可可香。",ingredients:"煉乳、可可粉、奶油、巧克力米。"},
+ {country:"澳洲",continent:"大洋洲",name:"拉明頓蛋糕",en:"Lamington",emoji:"🧁",color:"linear-gradient(135deg,#e5c4aa,#f4e4d6)",desc:"拉明頓蛋糕是澳洲常見的甜點，將海綿蛋糕切塊，裹上巧克力醬，再沾滿椰子碎。",taste:"鬆軟蛋糕搭配巧克力與椰香。",ingredients:"海綿蛋糕、巧克力醬、椰子碎。"}
+];
+const grid=document.getElementById('grid'), search=document.getElementById('search');
+let currentFilter='全部';
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=desserts.filter(d=>(currentFilter==='全部'||d.continent===currentFilter)&&[d.country,d.name,d.en,d.desc].join(' ').toLowerCase().includes(q));
+ grid.innerHTML=list.length?list.map(d=>`<article class="card" data-name="${d.name}">
+ <div class="visual" style="background:${d.color}"><span class="country-tag">${d.country} · ${d.continent}</span><button class="heart" aria-label="收藏 ${d.name}" title="收藏" onclick="toggleFavorite(event,'${d.name}')">♡</button><span class="dessert-emoji">${d.emoji}</span></div>
+ <div class="card-body"><div class="card-top"><span>WORLD DESSERT</span><span>✦ SWEET PICK</span></div><h3>${d.name}</h3><div class="english">${d.en}</div><p>${d.desc}</p><span class="more">探索甜點故事　↗</span></div></article>`).join(''):'<div class="empty">找不到符合條件的甜點，換個關鍵字試試吧！ 🍮</div>';
+ document.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>openDetail(card.dataset.name)));
+ document.querySelectorAll('.heart').forEach(btn=>{const name=btn.getAttribute('aria-label').replace('收藏 ','');if(getFavorites().includes(name))btn.textContent='♥'});
+}
+function getFavorites(){try{return JSON.parse(localStorage.getItem('sweetAtlasFavorites')||'[]')}catch(e){return []}}
+function toggleFavorite(e,name){e.stopPropagation();let f=getFavorites();f=f.includes(name)?f.filter(x=>x!==name):[...f,name];localStorage.setItem('sweetAtlasFavorites',JSON.stringify(f));e.currentTarget.textContent=f.includes(name)?'♥':'♡'}
+function openDetail(name){const d=desserts.find(x=>x.name===name);if(!d)return;document.getElementById('modalVisual').style.background=d.color;document.getElementById('modalVisual').textContent=d.emoji;document.getElementById('modalCountry').textContent=d.country+' · '+d.continent;document.getElementById('modalTitle').textContent=d.name;document.getElementById('modalEnglish').textContent=d.en;document.getElementById('modalDesc').textContent=d.desc;document.getElementById('modalTaste').textContent=d.taste;document.getElementById('modalIngredients').textContent=d.ingredients;document.getElementById('modal').classList.add('show')}
+document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('show')});
+search.addEventListener('input',render);
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');btn.classList.add('active');currentFilter=btn.dataset.filter;render()}));
+render();
+</script>
+</body>
+</html>
